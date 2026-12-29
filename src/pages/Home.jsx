@@ -129,10 +129,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3 Animated Store Essential Cards (Non-Product) */}
+      {/* 3 Animated Store Essential Cards with Faded Background Photos */}
       <section className="reveal" style={{ paddingBottom: '64px' }}>
         <div className="container grid-3">
-          <div className="anim-card anim-card--mint">
+          <div
+            className="anim-card anim-card--mint"
+            style={{ backgroundImage: "url('/images/categories/vitamins.jpg')" }}
+          >
             <div className="anim-card-icon" style={{ color: 'var(--brand-teal)' }}>
               <Stethoscope size={22} />
             </div>
@@ -156,7 +159,10 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="anim-card anim-card--amber">
+          <div
+            className="anim-card anim-card--amber"
+            style={{ backgroundImage: "url('/images/hero-pharmacy.png')" }}
+          >
             <div className="anim-card-icon" style={{ color: 'var(--status-warning)' }}>
               <Clock size={22} />
             </div>
@@ -180,7 +186,10 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="anim-card anim-card--navy">
+          <div
+            className="anim-card anim-card--navy"
+            style={{ backgroundImage: "url('/images/categories/heart.jpg')" }}
+          >
             <div className="anim-card-icon" style={{ color: 'var(--brand-primary)' }}>
               <MapPin size={22} />
             </div>
@@ -253,6 +262,54 @@ export default function Home() {
               <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Schedule H / H1 Rx</h3>
               <span className="badge badge-danger" style={{ width: 'fit-content' }}>Valid Rx Required</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* End-to-End 3 Easy Steps & Medical Gear Strip */}
+      <section className="section reveal" style={{ padding: '64px 0' }}>
+        <div className="container">
+          <div style={{ marginBottom: '24px' }}>
+            <h2 className="section-title" style={{ marginBottom: '4px' }}>How Ordering & Pickup Works</h2>
+            <p className="section-subtitle" style={{ fontSize: '0.92rem' }}>Simple, transparent neighbourhood service.</p>
+          </div>
+
+          <div className="grid-3" style={{ marginBottom: '36px' }}>
+            <div className="step-card">
+              <span className="step-num-pill">1</span>
+              <div>
+                <h3 style={{ fontSize: '1rem', marginBottom: '4px' }}>Search Stock</h3>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Browse medicines or add items to your Enquiry Bag.</p>
+              </div>
+            </div>
+            <div className="step-card">
+              <span className="step-num-pill">2</span>
+              <div>
+                <h3 style={{ fontSize: '1rem', marginBottom: '4px' }}>Call or Visit</h3>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Confirm availability on {pharmacy.phone} with your Rx.</p>
+              </div>
+            </div>
+            <div className="step-card">
+              <span className="step-num-pill">3</span>
+              <div>
+                <h3 style={{ fontSize: '1rem', marginBottom: '4px' }}>Pickup or Delivery</h3>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Collect at Malhore Road or request local delivery.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid-4">
+            {[
+              { name: 'Thermometers', sub: 'Digital & clinical' },
+              { name: 'Pulse Oximeters', sub: 'SpO₂ & pulse check' },
+              { name: 'Accu-Chek Supplies', sub: 'Meters & test strips' },
+              { name: 'Walkers & Surgicals', sub: 'Mobility & home care' },
+            ].map((gear) => (
+              <div key={gear.name} className="card card-hover" style={{ padding: '16px 18px' }}>
+                <strong style={{ fontSize: '0.95rem', display: 'block', marginBottom: '2px' }}>{gear.name}</strong>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{gear.sub}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
