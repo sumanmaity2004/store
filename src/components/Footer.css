@@ -70,6 +70,66 @@
   color: var(--text-secondary);
 }
 
+/* Eye-catching Live Golden Badge */
+.jobgen-gold-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0D1626 0%, #17263C 100%);
+  border: 1px solid rgba(232, 197, 110, 0.65);
+  box-shadow: 0 4px 18px rgba(217, 119, 6, 0.24), inset 0 1px 0 rgba(255, 243, 196, 0.25);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.jobgen-gold-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232, 197, 110, 0.36);
+}
+
+.jobgen-gold-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #FACC15;
+  box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.75);
+  animation: goldLivePulse 1.7s infinite;
+}
+
+.jobgen-gold-text {
+  font-weight: 800;
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #E8C56E 0%, #FFF3C4 45%, #F59E0B 75%, #E8C56E 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 3.2s linear infinite;
+}
+
+@keyframes goldLivePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(250, 204, 21, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0);
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
 @media (max-width: 600px) {
   .footer {
     padding: 36px 0 88px;
