@@ -1,0 +1,61 @@
+.reviews-section {
+  width: 100%;
+  padding: 56px 0;
+  background-color: var(--bg-page);
+  overflow: hidden;
+}
+
+.reviews-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 8px 0;
+}
+
+.reviews-marquee-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: reviewsLeftToRight 34s linear infinite;
+}
+
+.reviews-marquee-viewport:hover .reviews-marquee-track {
+  animation-play-state: paused;
+}
+
+.review-marquee-card {
+  width: 320px;
+  flex-shrink: 0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.review-marquee-card:hover {
+  border-color: var(--brand-teal);
+  transform: translateY(-2px);
+}
+
+@keyframes reviewsLeftToRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+}
