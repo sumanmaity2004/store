@@ -70,15 +70,12 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} {pharmacy.name} · Chinhat, Lucknow</span>
-          <a
-            href="https://jobgen.ai"
-            target="_blank"
-            rel="noopener noreferrer"
+          <span
             className="jobgen-gold-badge"
-            title="Powered by jobgen.ai"
+            title="Powered by Ashish Jha"
           >
-            <span className="jobgen-gold-text">Powered by jobgen.ai</span>
-          </a>
+            <span className="jobgen-gold-text">Powered by Ashish Jha</span>
+          </span>
         </div>
       </div>
     </footer>
