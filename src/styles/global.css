@@ -427,7 +427,8 @@ img {
   overflow: hidden;
   border-radius: var(--radius-xl);
   padding: 26px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -436,11 +437,22 @@ img {
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease, border-color 300ms ease;
 }
 
+.anim-card h3 {
+  color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.anim-card p {
+  color: #F1F5F9;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+}
+
 .anim-card::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 0;
+  background: linear-gradient(180deg, rgba(11, 18, 32, 0.28) 0%, rgba(11, 18, 32, 0.68) 100%);
   transition: opacity 300ms ease;
 }
 
@@ -475,15 +487,7 @@ img {
 }
 
 .anim-card--mint {
-  border-color: rgba(15, 118, 110, 0.28);
-}
-
-.anim-card--mint::before {
-  background: linear-gradient(145deg, rgba(242, 250, 249, 0.94) 0%, rgba(230, 246, 244, 0.84) 100%);
-}
-
-[data-theme="dark"] .anim-card--mint::before {
-  background: linear-gradient(145deg, rgba(16, 34, 46, 0.92) 0%, rgba(15, 48, 46, 0.84) 100%);
+  border-color: rgba(50, 182, 173, 0.45);
 }
 
 .anim-card--mint::after {
@@ -491,15 +495,7 @@ img {
 }
 
 .anim-card--amber {
-  border-color: rgba(180, 83, 9, 0.26);
-}
-
-.anim-card--amber::before {
-  background: linear-gradient(145deg, rgba(254, 249, 238, 0.94) 0%, rgba(252, 241, 214, 0.84) 100%);
-}
-
-[data-theme="dark"] .anim-card--amber::before {
-  background: linear-gradient(145deg, rgba(28, 30, 40, 0.92) 0%, rgba(44, 36, 24, 0.84) 100%);
+  border-color: rgba(232, 197, 110, 0.45);
 }
 
 .anim-card--amber::after {
@@ -507,15 +503,7 @@ img {
 }
 
 .anim-card--navy {
-  border-color: rgba(23, 59, 100, 0.24);
-}
-
-.anim-card--navy::before {
-  background: linear-gradient(145deg, rgba(241, 245, 252, 0.94) 0%, rgba(226, 235, 248, 0.84) 100%);
-}
-
-[data-theme="dark"] .anim-card--navy::before {
-  background: linear-gradient(145deg, rgba(16, 26, 44, 0.92) 0%, rgba(22, 38, 64, 0.84) 100%);
+  border-color: rgba(74, 139, 224, 0.45);
 }
 
 .anim-card--navy::after {

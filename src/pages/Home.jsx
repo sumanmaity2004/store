@@ -140,7 +140,7 @@ export default function Home() {
               <Stethoscope size={22} />
             </div>
             <h3 style={{ fontSize: '1.18rem' }}>Medicines & Medical Gear</h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+            <p style={{ fontSize: '0.88rem' }}>
               Allopathic, generic & Ayurvedic medicines, surgicals, oximeters, Accu-Chek supplies & walkers.
             </p>
             <Link
@@ -167,7 +167,7 @@ export default function Home() {
               <Clock size={22} />
             </div>
             <h3 style={{ fontSize: '1.18rem' }}>Hours, Delivery & Payments</h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+            <p style={{ fontSize: '0.88rem' }}>
               {pharmacy.openingHours} · Home delivery available · UPI, Google Pay, Cards & NFC accepted.
             </p>
             <a
@@ -194,7 +194,7 @@ export default function Home() {
               <MapPin size={22} />
             </div>
             <h3 style={{ fontSize: '1.18rem' }}>Visit Our Store</h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+            <p style={{ fontSize: '0.88rem' }}>
               {pharmacy.addressLine1}, Chinhat, Lucknow 226028 · ★ {pharmacy.rating}
             </p>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: 'auto' }}>
@@ -213,7 +213,16 @@ export default function Home() {
                 <span>Locate on Map</span>
                 <ArrowRight size={13} className="anim-card-cta-arrow" />
               </a>
-              <Link to="/contact" className="btn btn-outline btn-sm" style={{ borderRadius: '999px' }}>
+              <Link
+                to="/contact"
+                className="btn btn-sm"
+                style={{
+                  borderRadius: '999px',
+                  border: '1px solid rgba(255, 255, 255, 0.55)',
+                  color: '#FFFFFF',
+                  backgroundColor: 'rgba(11, 18, 32, 0.35)',
+                }}
+              >
                 <span>Contact</span>
               </Link>
             </div>
