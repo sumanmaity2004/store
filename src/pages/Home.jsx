@@ -9,6 +9,8 @@ import {
   ChevronDown,
   PackageSearch,
   Search,
+  Stethoscope,
+  Clock,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { DEMO_FAQS } from '../data/demoFAQs';
@@ -127,19 +129,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3 Store Essential Highlight Cards (Zero duplication with UP FSDA band) */}
+      {/* 3 Animated Store Essential Cards (Non-Product) */}
       <section className="reveal" style={{ paddingBottom: '64px' }}>
         <div className="container grid-3">
-          <div
-            className="card card-hover"
-            style={{
-              backgroundColor: 'rgba(15, 118, 110, 0.09)',
-              borderColor: 'rgba(15, 118, 110, 0.24)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '10px',
-            }}
-          >
+          <div className="anim-card anim-card--mint">
+            <div className="anim-card-icon" style={{ color: 'var(--brand-teal)' }}>
+              <Stethoscope size={22} />
+            </div>
             <h3 style={{ fontSize: '1.18rem' }}>Medicines & Medical Gear</h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
               Allopathic, generic & Ayurvedic medicines, surgicals, oximeters, Accu-Chek supplies & walkers.
@@ -156,20 +152,14 @@ export default function Home() {
               }}
             >
               <span>Explore Services</span>
-              <ArrowRight size={14} />
+              <ArrowRight size={14} className="anim-card-cta-arrow" />
             </Link>
           </div>
 
-          <div
-            className="card card-hover"
-            style={{
-              backgroundColor: 'rgba(232, 197, 110, 0.16)',
-              borderColor: 'rgba(180, 83, 9, 0.24)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '10px',
-            }}
-          >
+          <div className="anim-card anim-card--amber">
+            <div className="anim-card-icon" style={{ color: 'var(--status-warning)' }}>
+              <Clock size={22} />
+            </div>
             <h3 style={{ fontSize: '1.18rem' }}>Hours, Delivery & Payments</h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
               {pharmacy.openingHours} · Home delivery available · UPI, Google Pay, Cards & NFC accepted.
@@ -186,20 +176,14 @@ export default function Home() {
               }}
             >
               <span>Call {pharmacy.phone}</span>
-              <ArrowRight size={14} />
+              <ArrowRight size={14} className="anim-card-cta-arrow" />
             </a>
           </div>
 
-          <div
-            className="card card-hover"
-            style={{
-              backgroundColor: 'rgba(23, 59, 100, 0.08)',
-              borderColor: 'rgba(23, 59, 100, 0.22)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '10px',
-            }}
-          >
+          <div className="anim-card anim-card--navy">
+            <div className="anim-card-icon" style={{ color: 'var(--brand-primary)' }}>
+              <MapPin size={22} />
+            </div>
             <h3 style={{ fontSize: '1.18rem' }}>Visit Our Store</h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
               {pharmacy.addressLine1}, Chinhat, Lucknow 226028 · ★ {pharmacy.rating}
@@ -218,6 +202,7 @@ export default function Home() {
               >
                 <MapPin size={14} />
                 <span>Locate on Map</span>
+                <ArrowRight size={13} className="anim-card-cta-arrow" />
               </a>
               <Link to="/contact" className="btn btn-outline btn-sm" style={{ borderRadius: '999px' }}>
                 <span>Contact</span>
@@ -243,28 +228,28 @@ export default function Home() {
           </div>
 
           <div className="grid-4">
-            <div className="card card-hover" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(74, 139, 224, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <FileCheck2 size={20} style={{ color: '#4A8BE0' }} />
+            <div className="card compliance-anim-card" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(74, 139, 224, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <FileCheck2 size={20} className="compliance-anim-icon" style={{ color: '#4A8BE0' }} />
               <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Form 20 & 21 Licence</h3>
               <span className="badge badge-warning" style={{ width: 'fit-content' }}>{pharmacy.licenceNumber}</span>
             </div>
 
-            <div className="card card-hover" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(50, 182, 173, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <UserCheck size={20} style={{ color: '#32B6AD' }} />
+            <div className="card compliance-anim-card" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(50, 182, 173, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <UserCheck size={20} className="compliance-anim-icon" style={{ color: '#32B6AD' }} />
               <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Registered Pharmacist</h3>
               <span className="badge badge-warning" style={{ width: 'fit-content' }}>{pharmacy.pharmacistName}</span>
             </div>
 
-            <div className="card card-hover" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(96, 165, 250, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <PackageSearch size={20} style={{ color: '#60A5FA' }} />
+            <div className="card compliance-anim-card" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(96, 165, 250, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <PackageSearch size={20} className="compliance-anim-icon" style={{ color: '#60A5FA' }} />
               <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Weekly Stock List</h3>
               <span className="badge" style={{ width: 'fit-content', backgroundColor: 'rgba(255,255,255,0.08)', color: '#B8C4D4' }}>
                 {medicines.length} Demo Items
               </span>
             </div>
 
-            <div className="card card-hover" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(248, 113, 113, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <ShieldCheck size={20} style={{ color: '#F87171' }} />
+            <div className="card compliance-anim-card" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(248, 113, 113, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <ShieldCheck size={20} className="compliance-anim-icon" style={{ color: '#F87171' }} />
               <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Schedule H / H1 Rx</h3>
               <span className="badge badge-danger" style={{ width: 'fit-content' }}>Valid Rx Required</span>
             </div>
