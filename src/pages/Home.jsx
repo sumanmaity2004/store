@@ -232,11 +232,28 @@ export default function Home() {
         }}
       >
         <div className="container">
-          <div className="section-header" style={{ marginBottom: '28px' }}>
-            <h2 className="section-title" style={{ color: '#F3F6FA' }}>{t.home.overviewTitle}</h2>
+          <div className="section-header" style={{ marginBottom: '28px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <h2 className="section-title" style={{ color: '#F3F6FA', marginBottom: 0 }}>{t.home.overviewTitle}</h2>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '7px',
+                padding: '5px 12px',
+                borderRadius: '999px',
+                backgroundColor: 'rgba(50, 182, 173, 0.14)',
+                border: '1px solid rgba(50, 182, 173, 0.3)',
+                color: '#32B6AD',
+                fontSize: '0.76rem',
+                fontWeight: 700,
+              }}
+            >
+              <span className="live-beacon-dot" aria-hidden="true" />
+              <span>UP FSDA Live Status</span>
+            </span>
           </div>
 
-          <div className="grid-4">
+          <div className="grid-4 compliance-3d-grid">
             <div className="card compliance-anim-card" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(74, 139, 224, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <FileCheck2 size={20} className="compliance-anim-icon" style={{ color: '#4A8BE0' }} />
               <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Form 20 & 21 Licence</h3>

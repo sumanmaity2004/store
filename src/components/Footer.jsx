@@ -77,7 +77,6 @@ export default function Footer() {
             className="jobgen-gold-badge"
             title="Powered by jobgen.ai"
           >
-            <span className="jobgen-gold-dot" aria-hidden="true" />
             <span className="jobgen-gold-text">Powered by jobgen.ai</span>
           </a>
         </div>

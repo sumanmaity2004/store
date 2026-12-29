@@ -221,22 +221,22 @@
 .subnav-bar {
   position: relative;
   z-index: 850;
-  background-color: rgba(13, 51, 48, 0.62);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(10, 38, 36, 0.52);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 [data-theme="dark"] .subnav-bar {
-  background-color: rgba(11, 25, 38, 0.68);
+  background-color: rgba(11, 22, 36, 0.58);
 }
 
 .subnav-inner {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  height: 50px;
+  gap: 10px;
+  height: 52px;
   overflow-x: auto;
 }
 

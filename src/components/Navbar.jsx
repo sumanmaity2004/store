@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { Cross, Globe, Menu, X, Search, ShoppingBag, MapPin, Sun, Moon, Phone } from 'lucide-react';
+import { Cross, Globe, Menu, X, Search, ShoppingBag, Sun, Moon, Phone } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import './Navbar.css';
 
@@ -97,28 +97,15 @@ export default function Navbar() {
       <div className="navbar-wrapper">
         <header className="navbar">
           <div className="container navbar-inner">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <Link to="/" className="navbar-brand">
-                <div className="navbar-logo-mark" aria-hidden="true">
-                  <Cross size={18} strokeWidth={2.5} />
-                </div>
-                <div className="navbar-brand-text">
-                  <span className="navbar-brand-name">{t.brandName}</span>
-                  <span className="navbar-brand-sub">{t.common.retailPharmacy}</span>
-                </div>
-              </Link>
-
-              <a
-                href={pharmacy.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="navbar-location-pill"
-                title="Locate Sumit Medical Store on Google Maps"
-              >
-                <MapPin size={13} style={{ color: '#E8C56E' }} />
-                <span>Chinhat, Lucknow · Locate</span>
-              </a>
-            </div>
+            <Link to="/" className="navbar-brand">
+              <div className="navbar-logo-mark" aria-hidden="true">
+                <Cross size={18} strokeWidth={2.5} />
+              </div>
+              <div className="navbar-brand-text">
+                <span className="navbar-brand-name">{t.brandName}</span>
+                <span className="navbar-brand-sub">Chinhat, Lucknow</span>
+              </div>
+            </Link>
 
             {renderSearchBar(false)}
 
