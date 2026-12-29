@@ -19,13 +19,15 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    90deg,
-    rgba(9, 32, 30, 0.94) 0%,
-    rgba(9, 32, 30, 0.84) 44%,
-    rgba(9, 32, 30, 0.42) 74%,
-    rgba(9, 32, 30, 0.18) 100%
-  );
+  background:
+    radial-gradient(circle at 18% 72%, rgba(50, 182, 173, 0.22) 0%, transparent 48%),
+    linear-gradient(
+      90deg,
+      rgba(9, 32, 30, 0.94) 0%,
+      rgba(9, 32, 30, 0.84) 44%,
+      rgba(9, 32, 30, 0.42) 74%,
+      rgba(9, 32, 30, 0.18) 100%
+    );
 }
 
 [data-theme="dark"] .hero-overlay {

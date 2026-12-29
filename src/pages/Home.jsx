@@ -243,19 +243,19 @@ export default function Home() {
           </div>
 
           <div className="grid-4">
-            <div className="card" style={{ backgroundColor: '#162438', borderColor: '#253956', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div className="card card-hover" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(74, 139, 224, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <FileCheck2 size={20} style={{ color: '#4A8BE0' }} />
               <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Form 20 & 21 Licence</h3>
               <span className="badge badge-warning" style={{ width: 'fit-content' }}>{pharmacy.licenceNumber}</span>
             </div>
 
-            <div className="card" style={{ backgroundColor: '#162438', borderColor: '#253956', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div className="card card-hover" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(50, 182, 173, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <UserCheck size={20} style={{ color: '#32B6AD' }} />
               <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Registered Pharmacist</h3>
               <span className="badge badge-warning" style={{ width: 'fit-content' }}>{pharmacy.pharmacistName}</span>
             </div>
 
-            <div className="card" style={{ backgroundColor: '#162438', borderColor: '#253956', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div className="card card-hover" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(96, 165, 250, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <PackageSearch size={20} style={{ color: '#60A5FA' }} />
               <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Weekly Stock List</h3>
               <span className="badge" style={{ width: 'fit-content', backgroundColor: 'rgba(255,255,255,0.08)', color: '#B8C4D4' }}>
@@ -263,7 +263,7 @@ export default function Home() {
               </span>
             </div>
 
-            <div className="card" style={{ backgroundColor: '#162438', borderColor: '#253956', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div className="card card-hover" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(248, 113, 113, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <ShieldCheck size={20} style={{ color: '#F87171' }} />
               <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Schedule H / H1 Rx</h3>
               <span className="badge badge-danger" style={{ width: 'fit-content' }}>Valid Rx Required</span>

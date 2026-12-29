@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
 import Toast from './components/Toast';
 import EnquiryDrawer from './components/EnquiryDrawer';
+import ScrollProgress from './components/ScrollProgress';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -30,6 +31,7 @@ import Settings from './admin/Settings';
 function PublicLayout() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <ScrollProgress />
       <Navbar />
       <main style={{ flex: 1 }}>
         <Outlet />
