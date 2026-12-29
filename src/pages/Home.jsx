@@ -11,6 +11,7 @@ import {
   Search,
   Stethoscope,
   Clock,
+  QrCode,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { DEMO_FAQS } from '../data/demoFAQs';
@@ -230,64 +231,148 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Dark Clinical UP FSDA Compliance Band */}
+      {/* Flowing 3D Pharmacy Information Overview */}
       <section
         className="section reveal"
         style={{
-          backgroundColor: '#0F1B2E',
+          backgroundColor: '#0B1628',
           color: '#F3F6FA',
           borderTop: '1px solid #203149',
           borderBottom: '1px solid #203149',
+          overflow: 'hidden',
         }}
       >
-        <div className="container">
-          <div className="section-header" style={{ marginBottom: '28px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+        <div className="container" style={{ marginBottom: '18px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
             <h2 className="section-title" style={{ color: '#F3F6FA', marginBottom: 0 }}>{t.home.overviewTitle}</h2>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '7px',
-                padding: '5px 12px',
-                borderRadius: '999px',
-                backgroundColor: 'rgba(50, 182, 173, 0.14)',
-                border: '1px solid rgba(50, 182, 173, 0.3)',
-                color: '#32B6AD',
-                fontSize: '0.76rem',
-                fontWeight: 700,
-              }}
-            >
-              <span className="live-beacon-dot" aria-hidden="true" />
-              <span>UP FSDA Live Status</span>
-            </span>
+            <Link to="/pharmacy-information" className="btn btn-outline btn-sm" style={{ borderColor: 'rgba(255,255,255,0.28)', color: '#F3F6FA', borderRadius: '999px' }}>
+              <span>Full Compliance Page</span>
+              <ArrowRight size={14} />
+            </Link>
           </div>
+        </div>
 
-          <div className="grid-4 compliance-3d-grid">
-            <div className="card compliance-anim-card" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(74, 139, 224, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <FileCheck2 size={20} className="compliance-anim-icon" style={{ color: '#4A8BE0' }} />
-              <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Form 20 & 21 Licence</h3>
-              <span className="badge badge-warning" style={{ width: 'fit-content' }}>{pharmacy.licenceNumber}</span>
-            </div>
-
-            <div className="card compliance-anim-card" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(50, 182, 173, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <UserCheck size={20} className="compliance-anim-icon" style={{ color: '#32B6AD' }} />
-              <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Registered Pharmacist</h3>
-              <span className="badge badge-warning" style={{ width: 'fit-content' }}>{pharmacy.pharmacistName}</span>
-            </div>
-
-            <div className="card compliance-anim-card" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(96, 165, 250, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <PackageSearch size={20} className="compliance-anim-icon" style={{ color: '#60A5FA' }} />
-              <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Weekly Stock List</h3>
-              <span className="badge" style={{ width: 'fit-content', backgroundColor: 'rgba(255,255,255,0.08)', color: '#B8C4D4' }}>
-                {medicines.length} Demo Items
-              </span>
-            </div>
-
-            <div className="card compliance-anim-card" style={{ backgroundColor: 'rgba(22, 36, 56, 0.82)', backdropFilter: 'blur(8px)', borderColor: 'rgba(248, 113, 113, 0.28)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)', color: '#F3F6FA', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <ShieldCheck size={20} className="compliance-anim-icon" style={{ color: '#F87171' }} />
-              <h3 style={{ fontSize: '0.98rem', color: '#F3F6FA' }}>Schedule H / H1 Rx</h3>
-              <span className="badge badge-danger" style={{ width: 'fit-content' }}>Valid Rx Required</span>
-            </div>
+        <div className="compliance-flow-viewport">
+          <div className="compliance-flow-track">
+            {[
+              {
+                icon: FileCheck2,
+                color: '#4A8BE0',
+                title: 'Form 20 & 21 Licence',
+                desc: 'UP FSDA retail drug licence credentials',
+                badge: pharmacy.licenceNumber,
+                badgeClass: 'badge-warning',
+              },
+              {
+                icon: UserCheck,
+                color: '#32B6AD',
+                title: 'Registered Pharmacist',
+                desc: 'Rule 65 dispensing supervision',
+                badge: pharmacy.pharmacistName,
+                badgeClass: 'badge-warning',
+              },
+              {
+                icon: PackageSearch,
+                color: '#60A5FA',
+                title: 'Weekly Stock List',
+                desc: 'Regularly refreshed medicine directory',
+                badge: `${medicines.length} Demo Items`,
+                badgeClass: 'badge-info',
+              },
+              {
+                icon: ShieldCheck,
+                color: '#F87171',
+                title: 'Schedule H / H1 Rx',
+                desc: 'Dispensed strictly against valid Rx',
+                badge: 'Valid Rx Required',
+                badgeClass: 'badge-danger',
+              },
+              {
+                icon: MapPin,
+                color: '#E8C56E',
+                title: 'Licensed Premises',
+                desc: 'E Malhore Road, Chinhat, Lucknow',
+                badge: 'PIN 226028',
+                badgeClass: 'badge-success',
+              },
+              {
+                icon: QrCode,
+                color: '#34D399',
+                title: 'Counter QR Display',
+                desc: 'Scannable UP FSDA compliance portal',
+                badge: 'QR Poster Ready',
+                badgeClass: 'badge-success',
+              },
+            ]
+              .concat([
+                {
+                  icon: FileCheck2,
+                  color: '#4A8BE0',
+                  title: 'Form 20 & 21 Licence',
+                  desc: 'UP FSDA retail drug licence credentials',
+                  badge: pharmacy.licenceNumber,
+                  badgeClass: 'badge-warning',
+                },
+                {
+                  icon: UserCheck,
+                  color: '#32B6AD',
+                  title: 'Registered Pharmacist',
+                  desc: 'Rule 65 dispensing supervision',
+                  badge: pharmacy.pharmacistName,
+                  badgeClass: 'badge-warning',
+                },
+                {
+                  icon: PackageSearch,
+                  color: '#60A5FA',
+                  title: 'Weekly Stock List',
+                  desc: 'Regularly refreshed medicine directory',
+                  badge: `${medicines.length} Demo Items`,
+                  badgeClass: 'badge-info',
+                },
+                {
+                  icon: ShieldCheck,
+                  color: '#F87171',
+                  title: 'Schedule H / H1 Rx',
+                  desc: 'Dispensed strictly against valid Rx',
+                  badge: 'Valid Rx Required',
+                  badgeClass: 'badge-danger',
+                },
+                {
+                  icon: MapPin,
+                  color: '#E8C56E',
+                  title: 'Licensed Premises',
+                  desc: 'E Malhore Road, Chinhat, Lucknow',
+                  badge: 'PIN 226028',
+                  badgeClass: 'badge-success',
+                },
+                {
+                  icon: QrCode,
+                  color: '#34D399',
+                  title: 'Counter QR Display',
+                  desc: 'Scannable UP FSDA compliance portal',
+                  badge: 'QR Poster Ready',
+                  badgeClass: 'badge-success',
+                },
+              ])
+              .map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={`${item.title}-${idx}`}
+                    className="compliance-anim-card"
+                    style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}
+                  >
+                    <div className="compliance-icon-pill" style={{ color: item.color }}>
+                      <Icon size={21} />
+                    </div>
+                    <h3 style={{ fontSize: '1.05rem', color: '#F3F6FA' }}>{item.title}</h3>
+                    <p style={{ fontSize: '0.82rem', color: '#9FB0C7', lineHeight: 1.45 }}>{item.desc}</p>
+                    <span className={`badge ${item.badgeClass}`} style={{ width: 'fit-content', marginTop: 'auto' }}>
+                      {item.badge}
+                    </span>
+                  </div>
+                );
+              })}
           </div>
         </div>
       </section>

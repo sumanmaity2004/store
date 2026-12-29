@@ -535,29 +535,39 @@ img {
   transform: translateX(4px);
 }
 
-/* 3D Live Perspective Grid & Cards for Pharmacy Information Overview */
-.compliance-3d-grid {
+/* Flowing 3D Pharmacy Information Overview Marquee */
+.compliance-flow-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 16px 0 24px;
   perspective: 1200px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.compliance-flow-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: complianceFlowScroll 32s linear infinite;
+}
+
+.compliance-flow-viewport:hover .compliance-flow-track {
+  animation-play-state: paused;
 }
 
 .compliance-anim-card {
+  width: 280px;
+  flex-shrink: 0;
   position: relative;
   overflow: hidden;
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  background: linear-gradient(155deg, rgba(24, 40, 64, 0.92) 0%, rgba(15, 27, 46, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transform-style: preserve-3d;
-  animation: compliance3DBreathe 6s ease-in-out infinite;
   transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease, box-shadow 340ms ease;
-}
-
-.compliance-anim-card:nth-child(2) {
-  animation-delay: 0.7s;
-}
-
-.compliance-anim-card:nth-child(3) {
-  animation-delay: 1.4s;
-}
-
-.compliance-anim-card:nth-child(4) {
-  animation-delay: 2.1s;
 }
 
 .compliance-anim-card::before {
@@ -569,53 +579,47 @@ img {
   height: 100%;
   background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.09) 50%, transparent 100%);
   transform: skewX(-20deg);
-  animation: complianceSweep 5s ease-in-out infinite;
+  animation: complianceSweep 4.8s ease-in-out infinite;
   pointer-events: none;
 }
 
 .compliance-anim-card:hover {
-  animation-play-state: paused;
-  transform: translateY(-10px) rotateX(6deg) rotateY(-5deg) scale(1.03);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.48), 0 0 24px rgba(50, 182, 173, 0.18);
+  transform: translateY(-10px) rotateX(6deg) rotateY(-4deg) scale(1.03);
+  border-color: rgba(50, 182, 173, 0.55);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 26px rgba(50, 182, 173, 0.22);
 }
 
-.compliance-anim-icon {
+.compliance-icon-pill {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-  animation: complianceFloat 3.2s ease-in-out infinite;
 }
 
-.compliance-anim-card:hover .compliance-anim-icon {
-  transform: scale(1.22) rotate(-8deg) translateZ(16px);
+.compliance-anim-card:hover .compliance-icon-pill {
+  transform: scale(1.16) rotate(-8deg) translateZ(16px);
 }
 
-.live-beacon-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #32B6AD;
-  display: inline-block;
-  box-shadow: 0 0 0 0 rgba(50, 182, 173, 0.75);
-  animation: liveBeacon 1.8s infinite;
-}
-
-@keyframes liveBeacon {
+@keyframes complianceFlowScroll {
   0% {
-    box-shadow: 0 0 0 0 rgba(50, 182, 173, 0.75);
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(50, 182, 173, 0);
+    transform: translateX(0%);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(50, 182, 173, 0);
+    transform: translateX(-50%);
   }
 }
 
-@keyframes compliance3DBreathe {
-  0%, 100% {
-    transform: translateY(0) rotateX(0deg) rotateY(0deg);
-  }
-  50% {
-    transform: translateY(-4px) rotateX(2.5deg) rotateY(-2deg);
+@media (prefers-reduced-motion: reduce) {
+  .compliance-flow-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
   }
 }
 
